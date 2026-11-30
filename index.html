@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Ghi Chú Chung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #ef4444;
+      --soft-btn: rgba(255, 255, 255, 0.8);
+      --soft-btn-hover: rgba(255, 255, 255, 1);
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      max-width: 700px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .composer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      resize: vertical;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fafbfc;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    textarea:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .composer-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.08s, opacity 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .status-bar {
+      margin-bottom: 14px;
+      padding: 0 2px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .note-card {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+      border-left: 4px solid transparent;
+    }
+
+    /* 5 tông màu pastel dịu, phân biệt rõ từng khung ghi chú */
+    .note-tone-0 { background: #ffffff; border-color: #e2e8f0; border-left-color: #64748b; }
+    .note-tone-1 { background: #eff6ff; border-color: #dbeafe; border-left-color: #3b82f6; }
+    .note-tone-2 { background: #f0fdf4; border-color: #dcfce7; border-left-color: #22c55e; }
+    .note-tone-3 { background: #fefce8; border-color: #fef08a; border-left-color: #eab308; }
+    .note-tone-4 { background: #faf5ff; border-color: #f3e8ff; border-left-color: #a855f7; }
+
+    .note-content {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .note-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .note-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: var(--soft-btn);
+      color: var(--text);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      background: var(--soft-btn-hover);
+    }
+
+    .btn-del {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: rgba(254, 242, 242, 0.9);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-del:hover:not(:disabled) {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>📝 Bảng Ghi Chú Chung</h1>
+    <p>Đồng bộ trực tiếp • Ai cũng có thể xem, ghi mới, sao chép, tải về hoặc xóa</p>
+  </div>
+
+  <div class="composer">
+    <textarea id="noteInput" placeholder="Viết ghi chú của bạn tại đây..."></textarea>
+    <div class="composer-actions">
+      <button class="btn-primary" id="addBtn">Đăng ghi chú</button>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar">Đang kết nối...</div>
+  <div id="notesList"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DB_URL = "https://note-save-fcdd2-default-rtdb.asia-southeast1.firebasedatabase.app/notes";
+    const TONE_COUNT = 5;
+
+    const noteInput = document.getElementById("noteInput");
+    const addBtn = document.getElementById("addBtn");
+    const notesList = document.getElementById("notesList");
+    const statusBar = document.getElementById("statusBar");
+    const toastEl = document.getElementById("toast");
+
+    let notesData = {};
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    async function copyText(text, successMsg) {
+      if (!text.trim()) {
+        showToast("Không có nội dung để sao chép");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      }
+    }
+
+    function downloadTxt(content, filename) {
+      if (!content.trim()) {
+        showToast("Không có ghi chú để tải xuống");
+        return;
+      }
+      // Thêm UTF-8 BOM (\uFEFF) để tiếng Việt có dấu hiển thị chuẩn trên mọi trình xem .txt
+      const blob = new Blob(["\uFEFF" + content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Đã tải tệp " + filename);
+    }
+
+    function formatSingleNoteTxt(item) {
+      return `Thời gian: ${item.time || "Không rõ"}\nNội dung:\n${item.content || ""}\n`;
+    }
+
+    function getOrderedNotes() {
+      return Object.entries(notesData || {})
+        .map(([id, val]) => ({ id, ...val }))
+        .reverse();
+    }
+
+    function renderNotes() {
+      notesList.innerHTML = "";
+      const items = getOrderedNotes();
+
+      if (items.length === 0) {
+        notesList.innerHTML = `<div class="empty-state">Chưa có ghi chú nào. Hãy viết ghi chú đầu tiên ở phía trên!</div>`;
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = `note-card note-tone-${index % TONE_COUNT}`;
+
+        const contentDiv = document.createElement("div");
+        contentDiv.className = "note-content";
+        contentDiv.textContent = item.content || "";
+
+        const footer = document.createElement("div");
+        footer.className = "note-footer";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "note-time";
+        timeSpan.textContent = item.time || "";
+
+        const actions = document.createElement("div");
+        actions.className = "note-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn-mini";
+        copyBtn.textContent = "Sao chép";
+        copyBtn.onclick = () => {
+          copyText(item.content || "", "Đã sao chép ghi chú");
+        };
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "btn-mini";
+        dlBtn.textContent = "Tải .txt";
+        dlBtn.onclick = () => {
+          const safeStamp = new Date().toISOString().slice(0, 10);
+          downloadTxt(formatSingleNoteTxt(item), `ghi-chu-${safeStamp}.txt`);
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-del";
+        delBtn.textContent = "Xóa";
+        delBtn.onclick = async () => {
+          if (!confirm("Bạn có chắc muốn xóa ghi chú này không?")) return;
+
+          delBtn.disabled = true;
+          delBtn.textContent = "Đang xóa...";
+          try {
+            const delRes = await fetch(`${DB_URL}/${item.id}.json`, { method: "DELETE" });
+            if (!delRes.ok) {
+              throw new Error("Không thể xóa (HTTP " + delRes.status + ")");
+            }
+            showToast("Đã xóa ghi chú");
+          } catch (err) {
+            showToast("Lỗi xóa: " + err.message);
+            delBtn.disabled = false;
+            delBtn.textContent = "Xóa";
+          }
+        };
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(dlBtn);
+        actions.appendChild(delBtn);
+
+        footer.appendChild(timeSpan);
+        footer.appendChild(actions);
+
+        card.appendChild(contentDiv);
+        card.appendChild(footer);
+        notesList.appendChild(card);
+      });
+    }
+
+    function connectRealtime() {
+      const evtSource = new EventSource(`${DB_URL}.json`);
+
+      evtSource.addEventListener("put", (e) => {
+        const payload = JSON.parse(e.data);
+        if (payload.path === "/") {
+          notesData = payload.data || {};
+        } else {
+          const id = payload.path.replace("/", "");
+          if (payload.data === null) {
+            delete notesData[id];
+          } else {
+            notesData[id] = payload.data;
+          }
+        }
+        statusBar.textContent = "🟢 Đã đồng bộ trực tiếp";
+        renderNotes();
+      });
+
+      evtSource.addEventListener("patch", (e) => {
+        const payload = JSON.parse(e.data);
+        if (payload.path === "/") {
+          Object.assign(notesData, payload.data);
+        }
+        renderNotes();
+      });
+
+      evtSource.onerror = () => {
+        statusBar.textContent = "⚠️ Đang kết nối lại...";
+      };
+    }
+
+    addBtn.addEventListener("click", async () => {
+      const content = noteInput.value.trim();
+
+      if (!content) {
+        showToast("Vui lòng nhập nội dung ghi chú");
+        return;
+      }
+
+      addBtn.disabled = true;
+      addBtn.textContent = "Đang lưu...";
+
+      try {
+        const res = await fetch(`${DB_URL}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            content: content,
+            time: new Date().toLocaleString("vi-VN")
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error("Lỗi lưu dữ liệu (HTTP " + res.status + ")");
+        }
+
+        noteInput.value = "";
+        showToast("Đã đăng ghi chú");
+      } catch (err) {
+        showToast("Lỗi: " + err.message);
+      } finally {
+        addBtn.disabled = false;
+        addBtn.textContent = "Đăng ghi chú";
+      }
+    });
+
+    connectRealtime();
+  </script>
+</body>
+</html>
